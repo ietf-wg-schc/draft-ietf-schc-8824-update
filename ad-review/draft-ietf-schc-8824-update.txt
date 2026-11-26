@@ -6,11 +6,11 @@ SCHC Working Group                                             M. Tiloca
 Internet-Draft                                                   RISE AB
 Obsoletes: 8824 (if approved)                                 L. Toutain
 Intended status: Standards Track                          IMT Atlantique
-Expires: 21 May 2027                                         I. Martínez
+Expires: 30 May 2027                                         I. Martínez
                                                                    IRISA
                                                              A. Minaburo
                                                               Consultant
-                                                        17 November 2026
+                                                        26 November 2026
 
 
 Static Context Header Compression (SCHC) for the Constrained Application
@@ -62,7 +62,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 21 May 2027.
+   This Internet-Draft will expire on 30 May 2027.
 
 Copyright Notice
 
@@ -275,8 +275,7 @@ Table of Contents
    *  It updates the SCHC compression processing for the CoAP option
       OSCORE (see Section 6.4), also in the light of recent developments
       related to the security protocol Object Security for Constrained
-      RESTful Environments (OSCORE) as defined in
-      [I-D.ietf-core-oscore-groupcomm].
+      RESTful Environments (OSCORE) as defined in [RFC10021].
 
    *  It clarifies how the SCHC compression handles the CoAP payload
       marker (see Section 7).
@@ -337,14 +336,13 @@ Table of Contents
       with the term "SCHC Endpoint".
 
    *  The security protocols OSCORE [RFC8613] and Group Object Security
-      for Constrained RESTful Environments (Group OSCORE)
-      [I-D.ietf-core-oscore-groupcomm].  A notable term is "OSCORE
-      Security Context", denoting the set of information elements
-      necessary to carry out the cryptographic operations in OSCORE.
-      Although not used in this document, the equivalent term "Group
-      OSCORE Security Context" applies to Group OSCORE and its
-      cryptographic operations.  These are not to be confused with the
-      term "SCHC Context".
+      for Constrained RESTful Environments (Group OSCORE) [RFC10021].  A
+      notable term is "OSCORE Security Context", denoting the set of
+      information elements necessary to carry out the cryptographic
+      operations in OSCORE.  Although not used in this document, the
+      equivalent term "Group OSCORE Security Context" applies to Group
+      OSCORE and its cryptographic operations.  These are not to be
+      confused with the term "SCHC Context".
 
    Finally, building on the term "endpoint" from [RFC7252] listed above,
    this document uses the following terminology:
@@ -1193,28 +1191,27 @@ Table of Contents
 6.4.  OSCORE
 
    The security protocol OSCORE [RFC8613] provides end-to-end protection
-   for CoAP messages.  Group OSCORE [I-D.ietf-core-oscore-groupcomm]
-   builds on OSCORE and provides end-to-end protection of CoAP messages
-   in group communication [I-D.ietf-core-groupcomm-bis].  This section
-   describes how SCHC Rules can be applied to compress messages
-   protected with OSCORE or Group OSCORE.
+   for CoAP messages.  Group OSCORE [RFC10021] builds on OSCORE and
+   provides end-to-end protection of CoAP messages in group
+   communication [RFC10020].  This section describes how SCHC Rules can
+   be applied to compress messages protected with OSCORE or Group
+   OSCORE.
 
    Figure 4 shows the OSCORE Option value encoding, as it was originally
    defined in Section 6.1 of [RFC8613].  As explained below, this has
-   been extended in [I-D.ietf-core-oscore-groupcomm].
+   been extended in [RFC10021].
 
    The first byte of the OSCORE Option value specifies information to
    parse the rest of the value by using flags.  In particular:
 
-   *  As defined in Section 4 of [I-D.ietf-core-oscore-groupcomm], the
-      sixth least significant bit, when set, indicates that the message
-      including the OSCORE Option is protected with the group mode of
-      Group OSCORE (see Section 7 of [I-D.ietf-core-oscore-groupcomm]).
-      When not set, the bit indicates that the message is protected
-      either with OSCORE or with the pairwise mode of Group OSCORE (see
-      Section 8 of [I-D.ietf-core-oscore-groupcomm]), while the specific
-      OSCORE Security Context used to protect the message determines
-      which of the two cases applies.
+   *  As defined in Section 4 of [RFC10021], the sixth least significant
+      bit, when set, indicates that the message including the OSCORE
+      Option is protected with the group mode of Group OSCORE (see
+      Section 7 of [RFC10021]).  When not set, the bit indicates that
+      the message is protected either with OSCORE or with the pairwise
+      mode of Group OSCORE (see Section 8 of [RFC10021]), while the
+      specific OSCORE Security Context used to protect the message
+      determines which of the two cases applies.
 
    *  As defined in Section 6.1 of [RFC8613], bit h, when set, indicates
       the presence of the kid context field in the OSCORE Option value.
@@ -1498,14 +1495,14 @@ Table of Contents
    part of the cost of protection.
 
    When the CoAP message is specifically protected with the group mode
-   of Group OSCORE (see Section 7 of [I-D.ietf-core-oscore-groupcomm]),
-   the ciphertext is followed by a signature, which is computed over the
-   ciphertext and additional authenticated data.  That is, in the
-   message protected with Group OSCORE, the CoAP payload includes the
-   ciphertext concatenated with the signature.  This has no impact on
-   the SCHC compression/decompression.  That is, like in any other case,
-   the CoAP payload of the protected message is sent as-is within the
-   SCHC packet, following the Compression Residue (if any).
+   of Group OSCORE (see Section 7 of [RFC10021]), the ciphertext is
+   followed by a signature, which is computed over the ciphertext and
+   additional authenticated data.  That is, in the message protected
+   with Group OSCORE, the CoAP payload includes the ciphertext
+   concatenated with the signature.  This has no impact on the SCHC
+   compression/decompression.  That is, like in any other case, the CoAP
+   payload of the protected message is sent as-is within the SCHC
+   packet, following the Compression Residue (if any).
 
                       +-+-+---+----------+------------+
                  .... |v|t|TKL| new code | Message ID |
@@ -3180,101 +3177,106 @@ Table of Contents
    Table 12 lists the CoAP fields and subfields for which SCHC
    compression has been defined or revised in this document.
 
-   +======================+===========================================+
-   |Field                 | Description                               |
-   +======================+===========================================+
-   |CoAP.Version          | CoAP header field Version [RFC7252]       |
-   +----------------------+-------------------------------------------+
-   |CoAP.Type             | CoAP header field Type [RFC7252]          |
-   +----------------------+-------------------------------------------+
-   |CoAP.TKL              | CoAP header field Token Length (TKL)      |
-   |                      | [RFC7252][RFC8974]                        |
-   +----------------------+-------------------------------------------+
-   |CoAP.Code             | CoAP header field Code [RFC7252]          |
-   +----------------------+-------------------------------------------+
-   |CoAP.Code.Class       | CoAP header field Code (subfield Class)   |
-   |                      | [RFC7252]                                 |
-   +----------------------+-------------------------------------------+
-   |CoAP.Code.Detail      | CoAP header field Code (subfield Detail)  |
-   |                      | [RFC7252]                                 |
-   +----------------------+-------------------------------------------+
-   |CoAP.MID              | CoAP header field Message ID [RFC7252]    |
-   +----------------------+-------------------------------------------+
-   |CoAP.Token            | CoAP field Token [RFC7252][RFC8974]       |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(1)        | CoAP option If-Match [RFC7252]            |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(3)        | CoAP option Uri-Host [RFC7252]            |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(4)        | CoAP option ETag [RFC7252]                |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(5)        | CoAP option If-None-Match [RFC7252]       |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(6)        | CoAP option Observe [RFC7641]             |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(7)        | CoAP option Uri-Port [RFC7252]            |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(8)        | CoAP option Location-Path [RFC7252]       |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(9)        | CoAP option OSCORE                        |
-   |                      | [RFC8613][I-D.ietf-core-oscore-groupcomm] |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(9).flags  | CoAP option OSCORE (subfield flags)       |
-   |                      | [RFC8613][I-D.ietf-core-oscore-groupcomm] |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(9).piv    | CoAP option OSCORE (subfield piv)         |
-   |                      | [RFC8613]                                 |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(9).kid_ctx| CoAP option OSCORE (subfield kid_ctx)     |
-   |                      | [RFC8613]                                 |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(9).kid    | CoAP option OSCORE (subfield kid)         |
-   |                      | [RFC8613]                                 |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(11)       | CoAP option Uri-Path [RFC7252]            |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(12)       | CoAP option Content-Format [RFC7252]      |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(14)       | CoAP option Max-Age [RFC7252]             |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(15)       | CoAP option Uri-Query [RFC7252]           |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(16)       | CoAP option Hop-Limit [RFC8768]           |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(17)       | CoAP option Accept [RFC7252]              |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(19)       | CoAP option Q-Block1 [RFC9177]            |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(20)       | CoAP option Location-Query [RFC7252]      |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(21)       | CoAP option EDHOC [RFC9668]               |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(23)       | CoAP option Block2 [RFC7959][RFC8323]     |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(27)       | CoAP option Block1 [RFC7959][RFC8323]     |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(28)       | CoAP option Size2 [RFC7959]               |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(31)       | CoAP option Q-Block2 [RFC9177]            |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(35)       | CoAP option Proxy-Uri [RFC7252]           |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(39)       | CoAP option Proxy-Scheme [RFC7252]        |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(60)       | CoAP option Size1 [RFC7252]               |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(235)      | CoAP option Proxy-Cri                     |
-   |                      | [I-D.ietf-core-href]                      |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(239)      | CoAP option Proxy-Scheme-Number           |
-   |                      | [I-D.ietf-core-href]                      |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(252)      | CoAP option Echo [RFC9175]                |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(258)      | CoAP option No-Response [RFC7967]         |
-   +----------------------+-------------------------------------------+
-   |CoAP.option(292)      | CoAP option Request-Tag [RFC9175]         |
-   +----------------------+-------------------------------------------+
+     +========================+=====================================+
+     | Field                  | Description                         |
+     +========================+=====================================+
+     | CoAP.Version           | CoAP header field Version [RFC7252] |
+     +------------------------+-------------------------------------+
+     | CoAP.Type              | CoAP header field Type [RFC7252]    |
+     +------------------------+-------------------------------------+
+     | CoAP.TKL               | CoAP header field Token Length      |
+     |                        | (TKL) [RFC7252][RFC8974]            |
+     +------------------------+-------------------------------------+
+     | CoAP.Code              | CoAP header field Code [RFC7252]    |
+     +------------------------+-------------------------------------+
+     | CoAP.Code.Class        | CoAP header field Code (subfield    |
+     |                        | Class) [RFC7252]                    |
+     +------------------------+-------------------------------------+
+     | CoAP.Code.Detail       | CoAP header field Code (subfield    |
+     |                        | Detail) [RFC7252]                   |
+     +------------------------+-------------------------------------+
+     | CoAP.MID               | CoAP header field Message ID        |
+     |                        | [RFC7252]                           |
+     +------------------------+-------------------------------------+
+     | CoAP.Token             | CoAP field Token [RFC7252][RFC8974] |
+     +------------------------+-------------------------------------+
+     | CoAP.option(1)         | CoAP option If-Match [RFC7252]      |
+     +------------------------+-------------------------------------+
+     | CoAP.option(3)         | CoAP option Uri-Host [RFC7252]      |
+     +------------------------+-------------------------------------+
+     | CoAP.option(4)         | CoAP option ETag [RFC7252]          |
+     +------------------------+-------------------------------------+
+     | CoAP.option(5)         | CoAP option If-None-Match [RFC7252] |
+     +------------------------+-------------------------------------+
+     | CoAP.option(6)         | CoAP option Observe [RFC7641]       |
+     +------------------------+-------------------------------------+
+     | CoAP.option(7)         | CoAP option Uri-Port [RFC7252]      |
+     +------------------------+-------------------------------------+
+     | CoAP.option(8)         | CoAP option Location-Path [RFC7252] |
+     +------------------------+-------------------------------------+
+     | CoAP.option(9)         | CoAP option OSCORE                  |
+     |                        | [RFC8613][RFC10021]                 |
+     +------------------------+-------------------------------------+
+     | CoAP.option(9).flags   | CoAP option OSCORE (subfield flags) |
+     |                        | [RFC8613][RFC10021]                 |
+     +------------------------+-------------------------------------+
+     | CoAP.option(9).piv     | CoAP option OSCORE (subfield piv)   |
+     |                        | [RFC8613]                           |
+     +------------------------+-------------------------------------+
+     | CoAP.option(9).kid_ctx | CoAP option OSCORE (subfield        |
+     |                        | kid_ctx) [RFC8613]                  |
+     +------------------------+-------------------------------------+
+     | CoAP.option(9).kid     | CoAP option OSCORE (subfield kid)   |
+     |                        | [RFC8613]                           |
+     +------------------------+-------------------------------------+
+     | CoAP.option(11)        | CoAP option Uri-Path [RFC7252]      |
+     +------------------------+-------------------------------------+
+     | CoAP.option(12)        | CoAP option Content-Format          |
+     |                        | [RFC7252]                           |
+     +------------------------+-------------------------------------+
+     | CoAP.option(14)        | CoAP option Max-Age [RFC7252]       |
+     +------------------------+-------------------------------------+
+     | CoAP.option(15)        | CoAP option Uri-Query [RFC7252]     |
+     +------------------------+-------------------------------------+
+     | CoAP.option(16)        | CoAP option Hop-Limit [RFC8768]     |
+     +------------------------+-------------------------------------+
+     | CoAP.option(17)        | CoAP option Accept [RFC7252]        |
+     +------------------------+-------------------------------------+
+     | CoAP.option(19)        | CoAP option Q-Block1 [RFC9177]      |
+     +------------------------+-------------------------------------+
+     | CoAP.option(20)        | CoAP option Location-Query          |
+     |                        | [RFC7252]                           |
+     +------------------------+-------------------------------------+
+     | CoAP.option(21)        | CoAP option EDHOC [RFC9668]         |
+     +------------------------+-------------------------------------+
+     | CoAP.option(23)        | CoAP option Block2                  |
+     |                        | [RFC7959][RFC8323]                  |
+     +------------------------+-------------------------------------+
+     | CoAP.option(27)        | CoAP option Block1                  |
+     |                        | [RFC7959][RFC8323]                  |
+     +------------------------+-------------------------------------+
+     | CoAP.option(28)        | CoAP option Size2 [RFC7959]         |
+     +------------------------+-------------------------------------+
+     | CoAP.option(31)        | CoAP option Q-Block2 [RFC9177]      |
+     +------------------------+-------------------------------------+
+     | CoAP.option(35)        | CoAP option Proxy-Uri [RFC7252]     |
+     +------------------------+-------------------------------------+
+     | CoAP.option(39)        | CoAP option Proxy-Scheme [RFC7252]  |
+     +------------------------+-------------------------------------+
+     | CoAP.option(60)        | CoAP option Size1 [RFC7252]         |
+     +------------------------+-------------------------------------+
+     | CoAP.option(235)       | CoAP option Proxy-Cri               |
+     |                        | [I-D.ietf-core-href]                |
+     +------------------------+-------------------------------------+
+     | CoAP.option(239)       | CoAP option Proxy-Scheme-Number     |
+     |                        | [I-D.ietf-core-href]                |
+     +------------------------+-------------------------------------+
+     | CoAP.option(252)       | CoAP option Echo [RFC9175]          |
+     +------------------------+-------------------------------------+
+     | CoAP.option(258)       | CoAP option No-Response [RFC7967]   |
+     +------------------------+-------------------------------------+
+     | CoAP.option(292)       | CoAP option Request-Tag [RFC9175]   |
+     +------------------------+-------------------------------------+
 
                           Table 12: CoAP Fields.
 
@@ -3296,10 +3298,10 @@ Table of Contents
 
    When SCHC is used with OSCORE, the security considerations discussed
    in [RFC8613] continue to apply.  When SCHC is used with Group OSCORE,
-   the security considerations discussed in
-   [I-D.ietf-core-oscore-groupcomm] continue to apply.  When SCHC is
-   used in the presence of CoAP proxies, the security considerations
-   discussed in Section 11.2 of [RFC7252] continue to apply.
+   the security considerations discussed in [RFC10021] continue to
+   apply.  When SCHC is used in the presence of CoAP proxies, the
+   security considerations discussed in Section 11.2 of [RFC7252]
+   continue to apply.
 
    When SCHC is used with the OSCORE Outer headers, the Initialization
    Vector (IV) size in the Compression Residue must be carefully
@@ -3494,14 +3496,6 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-ietf-core-
               href-30>.
 
-   [I-D.ietf-core-oscore-groupcomm]
-              Tiloca, M., Selander, G., Palombini, F., Mattsson, J. P.,
-              and R. Höglund, "Group Object Security for Constrained
-              RESTful Environments (Group OSCORE)", Work in Progress,
-              Internet-Draft, draft-ietf-core-oscore-groupcomm-28, 23
-              December 2025, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-core-oscore-groupcomm-28>.
-
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
               DOI 10.17487/RFC2119, March 1997,
@@ -3595,15 +3589,13 @@ Table of Contents
               (OSCORE)", RFC 9668, DOI 10.17487/RFC9668, November 2024,
               <https://www.rfc-editor.org/rfc/rfc9668>.
 
-14.2.  Informative References
+   [RFC10021] Tiloca, M., Selander, G., Palombini, F., Preuß Mattsson,
+              J., and R. Höglund, "Group Object Security for Constrained
+              RESTful Environments (Group OSCORE)", RFC 10021,
+              DOI 10.17487/RFC10021, November 2026,
+              <https://www.rfc-editor.org/rfc/rfc10021>.
 
-   [I-D.ietf-core-groupcomm-bis]
-              Dijk, E. and M. Tiloca, "Group Communication for the
-              Constrained Application Protocol (CoAP)", Work in
-              Progress, Internet-Draft, draft-ietf-core-groupcomm-bis-
-              18, 10 February 2026,
-              <https://datatracker.ietf.org/doc/html/draft-ietf-core-
-              groupcomm-bis-18>.
+14.2.  Informative References
 
    [I-D.ietf-core-oscore-key-update]
               Höglund, R. and M. Tiloca, "Key Update for OSCORE
@@ -3644,6 +3636,11 @@ Table of Contents
               DOI 10.17487/RFC9528, March 2024,
               <https://www.rfc-editor.org/rfc/rfc9528>.
 
+   [RFC10020] Dijk, E. and M. Tiloca, "Group Communication for the
+              Constrained Application Protocol (CoAP)", RFC 10020,
+              DOI 10.17487/RFC10020, November 2026,
+              <https://www.rfc-editor.org/rfc/rfc10020>.
+
 Appendix A.  Document Updates
 
    This section is to be removed before publishing as an RFC.
@@ -3672,6 +3669,8 @@ A.1.  Version -10 to -11
    *  Explicit mentioning of CoAP code split into class and detail.
 
    *  Revised guidelines for Expert Review.
+
+   *  Updated references.
 
    *  Editorial fixes and improvements.
 
