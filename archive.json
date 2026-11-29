@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-26T06:20:16.555133+00:00",
+  "timestamp": "2026-11-29T04:58:55.544544+00:00",
   "repo": "ietf-wg-schc/draft-ietf-schc-8824-update",
   "labels": [
     {
@@ -468,13 +468,13 @@
       "labels": [],
       "body": "This PR addresses the AD review from \u00c9ric Vyncke archived at https://mailarchive.ietf.org/arch/msg/schc/Jm3_IQRirPlYFXxQp84y-zcPO4Y/",
       "createdAt": "2026-11-17T02:16:06Z",
-      "updatedAt": "2026-11-17T02:16:23Z",
+      "updatedAt": "2026-11-26T20:46:15Z",
       "baseRepository": "ietf-wg-schc/draft-ietf-schc-8824-update",
       "baseRefName": "main",
       "baseRefOid": "17a6d1a9feb2684e55eaf261c6840183398fac24",
       "headRepository": "ietf-wg-schc/draft-ietf-schc-8824-update",
       "headRefName": "ad-review",
-      "headRefOid": "15180bed2ae98b185669059fd0a4982f9eed2166",
+      "headRefOid": "ba624f0423a18240a6675baa7a6bc111fa50a598",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
