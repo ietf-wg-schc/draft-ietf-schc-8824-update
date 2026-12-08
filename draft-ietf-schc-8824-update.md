@@ -2108,7 +2108,7 @@ Expert reviewers should take into consideration the following points:
 
 * For every CoAP field, only one corresponding registry entry is allowed. Also, for every CoAP subfield, only one corresponding registry entry is allowed.
 
-* For a new registry entry, the information provided with the registration request is sufficient to unambiguously determining where that entry has to be positioned within the registry, according to the criteria compiled in {{sec-iana-coap-fields-structure}}.
+* For a new registry entry, the information provided with the registration request is sufficient to unambiguously determine where that entry has to be positioned within the registry, according to the criteria compiled in {{sec-iana-coap-fields-structure}}.
 
 * For a new registry entry, the information provided with the registration request has to clearly describe how a SCHC compression Rule works with the CoAP field or subfield associated with that entry.
 
