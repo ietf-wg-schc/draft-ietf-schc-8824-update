@@ -6,11 +6,11 @@ SCHC Working Group                                             M. Tiloca
 Internet-Draft                                                   RISE AB
 Obsoletes: 8824 (if approved)                                 L. Toutain
 Intended status: Standards Track                          IMT Atlantique
-Expires: 30 May 2027                                         I. Martínez
+Expires: 11 June 2027                                        I. Martínez
                                                                    IRISA
                                                              A. Minaburo
                                                               Consultant
-                                                        26 November 2026
+                                                         8 December 2026
 
 
 Static Context Header Compression (SCHC) for the Constrained Application
@@ -62,7 +62,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 30 May 2027.
+   This Internet-Draft will expire on 11 June 2027.
 
 Copyright Notice
 
@@ -299,10 +299,9 @@ Table of Contents
    Readers are expected to be familiar with the terms and concepts
    related to the SCHC framework defined in [RFC8724].
 
-   This document uses the following terms that reflect the terminology
-   introduced in [I-D.ietf-schc-architecture].  They all include the
-   word "SCHC" followed by a word that starts with an uppercase letter,
-   in order to avoid ambiguities with similar terms pertaining to other
+   This document uses the following terms, all of which include the word
+   "SCHC" followed by a word that starts with an uppercase letter, in
+   order to avoid ambiguities with similar terms pertaining to other
    protocols.
 
    *  SCHC Endpoint: A logical entity that provides SCHC functionality
@@ -3465,7 +3464,7 @@ Table of Contents
       registry entry is allowed.
 
    *  For a new registry entry, the information provided with the
-      registration request is sufficient to unambiguously determining
+      registration request is sufficient to unambiguously determine
       where that entry has to be positioned within the registry,
       according to the criteria compiled in Section 13.2.2.
 
@@ -3603,14 +3602,6 @@ Table of Contents
               core-oscore-key-update-15, 2 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-core-
               oscore-key-update-15>.
-
-   [I-D.ietf-schc-architecture]
-              Pelov, A., Thubert, P., Minaburo, A., Lampin, Q., and M.
-              Dumay, "Static Context Header Compression (SCHC)
-              Architecture", Work in Progress, Internet-Draft, draft-
-              ietf-schc-architecture-07, 2 November 2026,
-              <https://datatracker.ietf.org/doc/html/draft-ietf-schc-
-              architecture-07>.
 
    [I-D.ietf-schc-universal-option]
               Lampin, Q., Minaburo, A., Tiloca, M., Toutain, L., and S.

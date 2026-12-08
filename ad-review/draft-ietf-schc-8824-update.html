@@ -18,17 +18,17 @@
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-schc-8824-update.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1044,11 +1044,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">SCHC for CoAP</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Tiloca, et al.</td>
-<td class="center">Expires 30 May 2027</td>
+<td class="center">Expires 11 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1064,12 +1064,12 @@ svg {
 <a href="https://www.rfc-editor.org/rfc/rfc8824" class="eref">8824</a> (if approved)</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-26" class="published">26 November 2026</time>
+<time datetime="2026-12-08" class="published">8 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-30">30 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-11">11 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1126,7 +1126,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 30 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 11 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1468,7 +1468,7 @@ svg {
 described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
 appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">¶</a></p>
 <p id="section-1.1-2">Readers are expected to be familiar with the terms and concepts related to the SCHC framework defined in <span>[<a href="#RFC8724" class="cite xref">RFC8724</a>]</span>.<a href="#section-1.1-2" class="pilcrow">¶</a></p>
-<p id="section-1.1-3">This document uses the following terms that reflect the terminology introduced in <span>[<a href="#I-D.ietf-schc-architecture" class="cite xref">I-D.ietf-schc-architecture</a>]</span>. They all include the word "SCHC" followed by a word that starts with an uppercase letter, in order to avoid ambiguities with similar terms pertaining to other protocols.<a href="#section-1.1-3" class="pilcrow">¶</a></p>
+<p id="section-1.1-3">This document uses the following terms, all of which include the word "SCHC" followed by a word that starts with an uppercase letter, in order to avoid ambiguities with similar terms pertaining to other protocols.<a href="#section-1.1-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-1.1-4.1">
             <p id="section-1.1-4.1.1">SCHC Endpoint: A logical entity that provides SCHC functionality by hosting the SCHC processing code, rather than a physical device. Multiple SCHC Endpoints can operate on the same physical equipment.<a href="#section-1.1-4.1.1" class="pilcrow">¶</a></p>
@@ -5505,7 +5505,7 @@ Consequently, given any two entries related to CoAP options, those entries are i
             <p id="section-13.3-3.1.1">For every CoAP field, only one corresponding registry entry is allowed. Also, for every CoAP subfield, only one corresponding registry entry is allowed.<a href="#section-13.3-3.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-13.3-3.2">
-            <p id="section-13.3-3.2.1">For a new registry entry, the information provided with the registration request is sufficient to unambiguously determining where that entry has to be positioned within the registry, according to the criteria compiled in <a href="#sec-iana-coap-fields-structure" class="auto internal xref">Section 13.2.2</a>.<a href="#section-13.3-3.2.1" class="pilcrow">¶</a></p>
+            <p id="section-13.3-3.2.1">For a new registry entry, the information provided with the registration request is sufficient to unambiguously determine where that entry has to be positioned within the registry, according to the criteria compiled in <a href="#sec-iana-coap-fields-structure" class="auto internal xref">Section 13.2.2</a>.<a href="#section-13.3-3.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-13.3-3.3">
             <p id="section-13.3-3.3.1">For a new registry entry, the information provided with the registration request has to clearly describe how a SCHC compression Rule works with the CoAP field or subfield associated with that entry.<a href="#section-13.3-3.3.1" class="pilcrow">¶</a></p>
@@ -5623,10 +5623,6 @@ Consequently, given any two entries related to CoAP options, those entries are i
 <dt id="I-D.ietf-core-oscore-key-update">[I-D.ietf-core-oscore-key-update]</dt>
         <dd>
 <span class="refAuthor">Höglund, R.</span> and <span class="refAuthor">M. Tiloca</span>, <span class="refTitle">"Key Update for OSCORE (KUDOS)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-oscore-key-update-15</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-key-update-15">https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-key-update-15</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="I-D.ietf-schc-architecture">[I-D.ietf-schc-architecture]</dt>
-        <dd>
-<span class="refAuthor">Pelov, A.</span>, <span class="refAuthor">Thubert, P.</span>, <span class="refAuthor">Minaburo, A.</span>, <span class="refAuthor">Lampin, Q.</span>, and <span class="refAuthor">M. Dumay</span>, <span class="refTitle">"Static Context Header Compression (SCHC) Architecture"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-schc-architecture-07</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-schc-architecture-07">https://datatracker.ietf.org/doc/html/draft-ietf-schc-architecture-07</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-schc-universal-option">[I-D.ietf-schc-universal-option]</dt>
         <dd>
