@@ -86,7 +86,6 @@ informative:
   RFC10020:
   I-D.ietf-schc-universal-option:
   I-D.ietf-core-oscore-key-update:
-  I-D.ietf-schc-architecture:
 
 entity:
   SELF: "[RFC-XXXX]"
@@ -161,7 +160,7 @@ Note that policies and rules specified in the present document cannot be express
 
 Readers are expected to be familiar with the terms and concepts related to the SCHC framework defined in {{RFC8724}}.
 
-This document uses the following terms that reflect the terminology introduced in {{I-D.ietf-schc-architecture}}. They all include the word "SCHC" followed by a word that starts with an uppercase letter, in order to avoid ambiguities with similar terms pertaining to other protocols.
+This document uses the following terms, all of which include the word "SCHC" followed by a word that starts with an uppercase letter, in order to avoid ambiguities with similar terms pertaining to other protocols.
 
 * SCHC Endpoint: A logical entity that provides SCHC functionality by hosting the SCHC processing code, rather than a physical device. Multiple SCHC Endpoints can operate on the same physical equipment.
 
